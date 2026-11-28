@@ -1,0 +1,9 @@
+name: curation-pipeline
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - rdkit=2026.09.2
+  - pandas=3.1.1
+  - numpy=2.5.5
+  - pytest=9.2.0

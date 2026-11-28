@@ -21,6 +21,17 @@ This runs all five stages and writes everything to `out/`, ending with `out/repo
 
 **Reproduce the case study:** in ChEMBL, open target CHEMBL1907601 (CDK4/cyclin D1), go to Activities, filter Standard Type = IC50, leave relation and units unfiltered, download as CSV, save as `data/raw.csv`.
 
+## Run with Docker
+
+```bash
+docker build -t curation-pipeline .
+docker run --rm curation-pipeline                 # runs the tests, needs no data
+
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PWD/data:/app/data" -v "$PWD/out:/app/out" \
+  curation-pipeline python pipeline.py data/raw.csv   # full run, writes out/
+```
+
 ## What it does
 
 | Stage | Steps | Output |
